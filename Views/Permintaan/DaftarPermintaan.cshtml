@@ -1,0 +1,58 @@
+@model List<Permintaan>
+@{ ViewData["Title"] = "Validasi Permintaan Barang"; }
+
+<h3 class="mb-4">Daftar Permintaan (Pending)</h3>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Tidak ada permintaan yang menunggu validasi.</div>
+}
+else
+{
+    <div class="card">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr><th>Pemohon</th><th>Alat</th><th>Jumlah Minta</th><th>Stok Tersedia</th><th>Tanggal</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.User?.Nama</td>
+                        <td>@p.AlatKesehatan?.NamaAlat</td>
+                        <td>@p.JumlahMinta</td>
+                        <td>@p.AlatKesehatan?.JumlahStok</td>
+                        <td>@p.TanggalMinta.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <form asp-action="Setujui" asp-route-id="@p.IdPermintaan" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Setujui</button>
+                            </form>
+                            <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#tolakModal-@p.IdPermintaan">Tolak</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@foreach (var p in Model)
+{
+    <div class="modal fade" id="tolakModal-@p.IdPermintaan" tabindex="-1">
+        <div class="modal-dialog">
+            <form asp-action="Tolak" asp-route-id="@p.IdPermintaan" method="post" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tolak Permintaan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Alasan Penolakan</label>
+                    <textarea name="alasanTolak" class="form-control" required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

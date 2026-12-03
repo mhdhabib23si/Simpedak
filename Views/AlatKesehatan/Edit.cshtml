@@ -1,0 +1,33 @@
+@model AlatKesehatan
+@{ ViewData["Title"] = "Ubah Data Alat Kesehatan"; }
+
+<h3 class="mb-4">Ubah Data Alat Kesehatan</h3>
+
+<form asp-action="Edit" asp-route-id="@Model.IdAlat" method="post" class="card card-body form-card">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label class="form-label">Nama Alat</label>
+        <input asp-for="NamaAlat" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <input asp-for="Kategori" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Satuan</label>
+        <input asp-for="Satuan" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Jumlah Stok</label>
+        <input asp-for="JumlahStok" type="number" min="0" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Stok Minimum</label>
+        <input asp-for="StokMinimum" type="number" min="0" class="form-control" />
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+        <a asp-action="Index" class="btn btn-secondary">Batal</a>
+    </div>
+</form>

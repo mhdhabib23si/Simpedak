@@ -1,0 +1,38 @@
+@model UserEditViewModel
+@{ ViewData["Title"] = "Ubah Pengguna"; }
+
+<h3 class="mb-4">Ubah Pengguna</h3>
+
+<form asp-action="Edit" asp-route-id="@Model.IdUser" method="post" class="card card-body form-card">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label class="form-label">Nama</label>
+        <input asp-for="Nama" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email / Username</label>
+        <input asp-for="Email" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Password Baru (kosongkan jika tidak diubah)</label>
+        <input asp-for="NewPassword" type="password" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Role / Hak Akses</label>
+        <select asp-for="Role" class="form-select">
+            <option value="AdminGudang">Admin Gudang</option>
+            <option value="StafUnit">Staf Unit Layanan</option>
+            <option value="ManajemenRS">Manajemen RS</option>
+            <option value="AdminSistem">Admin Sistem</option>
+        </select>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+        <label class="form-check-label">Akun Aktif</label>
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+        <a asp-action="Index" class="btn btn-secondary">Batal</a>
+    </div>
+</form>

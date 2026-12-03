@@ -1,0 +1,46 @@
+@model List<AlatKesehatan>
+@{ ViewData["Title"] = "Master Data Alat Kesehatan"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Master Data Alat Kesehatan</h3>
+    <a asp-action="Create" class="btn btn-success">+ Tambah Data</a>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="input-group search-input-group">
+        <input type="text" name="search" class="form-control" placeholder="Cari nama/kategori..." />
+        <button class="btn btn-outline-secondary" type="submit">Cari</button>
+    </div>
+</form>
+
+<div class="card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Nama Alat</th><th>Kategori</th><th>Satuan</th><th>Stok</th><th>Min. Stok</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-3">Belum ada data alat kesehatan.</td></tr>
+            }
+            @foreach (var alat in Model)
+            {
+                <tr class="@(alat.JumlahStok <= alat.StokMinimum ? "table-danger" : "")">
+                    <td>@alat.NamaAlat</td>
+                    <td>@alat.Kategori</td>
+                    <td>@alat.Satuan</td>
+                    <td>@alat.JumlahStok</td>
+                    <td>@alat.StokMinimum</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@alat.IdAlat" class="btn btn-sm btn-outline-primary">Ubah</a>
+                        <form asp-action="Delete" asp-route-id="@alat.IdAlat" method="post" class="d-inline" onsubmit="return confirm('Hapus data ini?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

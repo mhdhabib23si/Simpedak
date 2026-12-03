@@ -1,0 +1,276 @@
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-header">
+
+    <div>
+        <h2>Dashboard</h2>
+        <p>
+            Ringkasan kondisi stok dan aktivitas distribusi alat kesehatan.
+        </p>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card h-100">
+
+            <div class="card-body">
+
+                <div class="stat-icon bg-soft-green">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <small>Jenis Alat Kesehatan</small>
+
+                    <h3>@Model.TotalJenisAlat</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card h-100">
+
+            <div class="card-body">
+
+                <div class="stat-icon bg-soft-blue">
+                    <i class="bi bi-boxes"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <small>Total Unit Stok</small>
+
+                    <h3>@Model.TotalStok</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card h-100">
+
+            <div class="card-body">
+
+                <div class="stat-icon bg-soft-orange">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <small>Stok Kritis</small>
+
+                    <h3>@Model.AlatStokKritis.Count</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card h-100">
+
+            <div class="card-body">
+
+                <div class="stat-icon bg-soft-purple">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <small>Permintaan Pending</small>
+
+                    <h3>@Model.PermintaanPending</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-5">
+
+        <div class="card h-100">
+
+            <div class="card-header d-flex align-items-center">
+
+                <i class="bi bi-exclamation-circle-fill text-warning me-2"></i>
+
+                <span>Peringatan Stok Minimum</span>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                @if (!Model.AlatStokKritis.Any())
+                {
+                    <div class="text-center py-5">
+
+                        <i class="bi bi-check-circle-fill text-success fs-1"></i>
+
+                        <p class="text-muted mt-3 mb-0">
+                            Tidak ada alat dengan stok kritis.
+                        </p>
+
+                    </div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+
+                        @foreach (var alat in Model.AlatStokKritis)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                                <div>
+
+                                    <div class="fw-semibold">
+
+                                        @alat.NamaAlat
+
+                                    </div>
+
+                                    <small class="text-muted">
+
+                                        @alat.Kategori
+
+                                    </small>
+
+                                </div>
+
+                                <span class="badge bg-danger">
+
+                                    @alat.JumlahStok @alat.Satuan
+
+                                </span>
+
+                            </li>
+                        }
+
+                    </ul>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-7">
+
+        <div class="card h-100">
+
+            <div class="card-header d-flex align-items-center">
+
+                <i class="bi bi-arrow-repeat text-success me-2"></i>
+
+                <span>Mutasi Barang Masuk Terbaru</span>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                @if (!Model.MutasiTerkini.Any())
+                {
+                    <div class="text-center py-5">
+
+                        <i class="bi bi-inbox fs-1 text-secondary"></i>
+
+                        <p class="text-muted mt-3 mb-0">
+                            Belum ada data mutasi.
+                        </p>
+
+                    </div>
+                }
+                else
+                {
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Nama Alat</th>
+
+                                <th class="text-center">Jumlah</th>
+
+                                <th class="text-end">Tanggal</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model.MutasiTerkini)
+                            {
+                                <tr>
+
+                                    <td>
+
+                                        @item.AlatKesehatan?.NamaAlat
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <span class="badge bg-success">
+
+                                            +@item.JumlahMasuk
+
+                                        </span>
+
+                                    </td>
+
+                                    <td class="text-end text-muted">
+
+                                        @item.TanggalMasuk.ToString("dd MMM yyyy")
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

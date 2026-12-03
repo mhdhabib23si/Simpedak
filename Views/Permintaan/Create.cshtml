@@ -1,0 +1,28 @@
+@model Permintaan
+@{ ViewData["Title"] = "Buat Permintaan Alat Kesehatan"; }
+
+<h3 class="mb-4">Permintaan Alat Kesehatan</h3>
+
+<form asp-action="Create" method="post" class="card card-body form-card">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Alat Kesehatan</label>
+        <select asp-for="IdAlat" class="form-select" required>
+            <option value="">-- Pilih Alat --</option>
+            @foreach (var a in (List<AlatKesehatan>)ViewBag.AlatList)
+            {
+                <option value="@a.IdAlat">@a.NamaAlat (Tersedia: @a.JumlahStok @a.Satuan)</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Jumlah Diminta</label>
+        <input asp-for="JumlahMinta" type="number" min="1" class="form-control" required />
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-success">Kirim Permintaan</button>
+        <a asp-action="Index" class="btn btn-secondary">Batal</a>
+    </div>
+</form>

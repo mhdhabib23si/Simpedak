@@ -1,0 +1,75 @@
+@model LaporanMutasiViewModel
+@{ ViewData["Title"] = "Laporan Mutasi Stok"; }
+
+<h3 class="mb-4">Laporan Mutasi Stok</h3>
+
+<form method="get" class="row g-3 mb-4 card card-body">
+    <div class="col-md-3">
+        <label class="form-label">Dari Tanggal</label>
+        <input type="date" name="dari" class="form-control" value="@Model.TanggalDari.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Sampai Tanggal</label>
+        <input type="date" name="sampai" class="form-control" value="@Model.TanggalSampai.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Kategori</label>
+        <select name="kategori" class="form-select">
+            <option value="">Semua Kategori</option>
+            @foreach (var k in Model.KategoriList)
+            {
+                <option value="@k" selected="@(k == Model.Kategori)">@k</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">Generate</button>
+        <a asp-action="Export" asp-route-dari="@Model.TanggalDari.ToString("yyyy-MM-dd")" asp-route-sampai="@Model.TanggalSampai.ToString("yyyy-MM-dd")" class="btn btn-outline-secondary">Unduh CSV</a>
+    </div>
+</form>
+
+@if (!Model.BarangMasukList.Any() && !Model.DistribusiList.Any())
+{
+    <div class="alert alert-info">Data tidak ditemukan untuk periode tersebut.</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-bold">Riwayat Barang Masuk</div>
+            <table class="table mb-0">
+                <thead><tr><th>Tanggal</th><th>Alat</th><th>Jumlah</th><th>Supplier</th></tr></thead>
+                <tbody>
+                    @foreach (var m in Model.BarangMasukList)
+                    {
+                        <tr>
+                            <td>@m.TanggalMasuk.ToString("dd/MM/yyyy")</td>
+                            <td>@m.AlatKesehatan?.NamaAlat</td>
+                            <td class="text-success">+@m.JumlahMasuk</td>
+                            <td>@m.Supplier</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-bold">Riwayat Distribusi</div>
+            <table class="table mb-0">
+                <thead><tr><th>Tanggal</th><th>Alat</th><th>Jumlah</th><th>Unit Penerima</th></tr></thead>
+                <tbody>
+                    @foreach (var d in Model.DistribusiList)
+                    {
+                        <tr>
+                            <td>@d.TanggalDistribusi.ToString("dd/MM/yyyy")</td>
+                            <td>@d.Permintaan?.AlatKesehatan?.NamaAlat</td>
+                            <td class="text-danger">-@d.JumlahKeluar</td>
+                            <td>@d.Permintaan?.User?.Nama</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

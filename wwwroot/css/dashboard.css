@@ -1,0 +1,72 @@
+﻿.dashboard-card {
+    transition: .25s;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .dashboard-card .card-body {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 24px;
+    }
+
+.stat-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.bg-soft-green {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.bg-soft-blue {
+    background: #DBEAFE;
+    color: #2563EB;
+}
+
+.bg-soft-orange {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.bg-soft-purple {
+    background: #EDE9FE;
+    color: #7C3AED;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+    .stat-content small {
+        display: block;
+        color: #6B7280;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .stat-content h3 {
+        font-size: 34px;
+        font-weight: 700;
+        margin: 0;
+        color: #1F2937;
+    }
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #EEF2F7;
+    padding: 18px 22px;
+}
+
+    .list-group-item:last-child {
+        border-bottom: none;
+    }

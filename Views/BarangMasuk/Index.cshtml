@@ -1,0 +1,31 @@
+@model List<BarangMasuk>
+@{ ViewData["Title"] = "Pencatatan Barang Masuk"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Pencatatan Barang Masuk</h3>
+    <a asp-action="Create" class="btn btn-success">+ Catat Barang Masuk</a>
+</div>
+
+<div class="card">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr><th>Alat</th><th>Jumlah</th><th>Tanggal</th><th>Supplier</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted py-3">Belum ada riwayat barang masuk.</td></tr>
+            }
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.AlatKesehatan?.NamaAlat</td>
+                    <td class="text-success">+@b.JumlahMasuk</td>
+                    <td>@b.TanggalMasuk.ToString("dd/MM/yyyy")</td>
+                    <td>@b.Supplier</td>
+                    <td>@b.Keterangan</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
